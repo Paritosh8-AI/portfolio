@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 export default function ProjectsPage() {
   const [activeTabThumb, setActiveTabThumb] = useState({
+    studiofy: '/assets/images/studiofy/feature.png',
     agenticev: '/assets/images/live_cms_network_pulse_rendered.png',
     upi: '/assets/images/upi_sentinel_dashboard.png',
     cancer: '/assets/images/cancer_sentinel_dashboard.png',
@@ -44,6 +45,68 @@ export default function ProjectsPage() {
           Deep-dive blueprints and interactive inference simulators for production ML systems designed to survive real-world noise, packet loss, and zero downtime.
         </p>
       </div>
+
+      {/* PASSION PROJECT: Studiofy */}
+      <section id="studiofy" className="glass-card" style={{ marginBottom: 60, padding: '48px 40px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 16, marginBottom: 20 }}>
+          <div>
+            <div className="project-badge-row" style={{ marginBottom: 8 }}>
+              <span className="project-tag-pill emerald">Live on Google Play • Free</span>
+              <span className="project-tag-pill">Musician&apos;s Passion Project</span>
+              <span className="project-tag-pill purple">100% Offline • Zero Cloud</span>
+              <span className="witty-pill">🎸 Built by a Musician, for Musicians</span>
+            </div>
+            <h2 style={{ fontSize: 'clamp(1.4rem, 4vw, 2rem)', fontWeight: 800 }}>🎸 Studiofy</h2>
+            <p className="text-mono" style={{ color: 'var(--accent-primary)', fontWeight: 700, fontSize: '0.88rem', marginTop: 4 }}>
+              One-Tap Offline Acoustic &amp; Vocal Mastering App for Musicians
+            </p>
+          </div>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <a href="https://play.google.com/store/apps/details?id=com.paritosh.studiofy" target="_blank" rel="noopener noreferrer" className="btn-primary">
+              <span>Get Free on Google Play</span>
+              <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="https://github.com/Paritosh8-AI/Studiofy" target="_blank" rel="noopener noreferrer" className="btn-secondary">
+              <span>View on GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="project-showcase-grid">
+          <div>
+            <h3 style={{ fontSize: '1.2rem', marginBottom: 10, color: 'var(--text-bright)' }}>Why I Built It (Passion Project)</h3>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.94rem', lineHeight: 1.7, marginBottom: 12 }}>
+              As a musician myself, recording acoustic guitar and vocal covers on a phone always left me fighting boxy room resonance, uneven dynamics, and low loudness — and no existing app solved it this <strong>easily, fast, and free</strong> without subscriptions or uploading unreleased music to remote servers.
+            </p>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.94rem', lineHeight: 1.7 }}>
+              <strong>100% Offline &amp; 100% Private:</strong> Studiofy runs a custom <strong>10-stage C++17 NDK DSP chain</strong> (4,096-pt FFT room de-boxer, optical vocal compressor, Schroeder reverb, and ITU-R BS.1770-4 `-14.0 LUFS` limiter) directly on your Android phone with zero cloud uploads. It is <strong>live on the Google Play Store and completely free for everyone</strong>.
+            </p>
+          </div>
+
+          <div className="project-media-side">
+            <div className="main-preview-frame">
+              <img src={activeTabThumb.studiofy} alt="Studiofy Preview" />
+            </div>
+            <div className="sub-previews-grid">
+              {[
+                { src: '/assets/images/studiofy/feature.png', label: 'Studiofy Overview' },
+                { src: '/assets/images/studiofy/screen_one_tap.png', label: 'Full-Canvas Studio UI' },
+                { src: '/assets/images/studiofy/screen_mix.png', label: 'Fine-Tune Mix' },
+              ].map((t) => (
+                <div
+                  key={t.src}
+                  className={`sub-preview-item ${activeTabThumb.studiofy === t.src ? 'active' : ''}`}
+                  onClick={() => setActiveTabThumb({ ...activeTabThumb, studiofy: t.src })}
+                >
+                  <img src={t.src} alt={t.label} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* SYSTEM 1: AgenticEV */}
       <section id="agenticev" className="glass-card" style={{ marginBottom: 60, padding: '48px 40px' }}>

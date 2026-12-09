@@ -5,10 +5,17 @@ import Link from 'next/link';
 
 export default function FlagshipSystems() {
   const [activeThumb, setActiveThumb] = useState({
+    studiofy: '/assets/images/studiofy/feature.png',
     agenticev: '/assets/images/live_cms_network_pulse_rendered.png',
     upi: '/assets/images/upi_sentinel_dashboard.png',
     cancer: '/assets/images/cancer_sentinel_dashboard.png',
   });
+
+  const studiofyThumbs = [
+    { src: '/assets/images/studiofy/feature.png', label: 'Studiofy Overview' },
+    { src: '/assets/images/studiofy/screen_one_tap.png', label: 'Full-Canvas Studio UI' },
+    { src: '/assets/images/studiofy/screen_mix.png', label: 'Fine-Tune Mix' },
+  ];
 
   const agenticThumbs = [
     { src: '/assets/images/live_cms_network_pulse_rendered.png', label: 'Network Pulse' },
@@ -40,6 +47,61 @@ export default function FlagshipSystems() {
         </div>
 
         <div className="projects-grid">
+          {/* PASSION PROJECT: Studiofy */}
+          <article className="project-card-full reverse">
+            <div className="project-info-side">
+              <div className="project-badge-row">
+                <span className="project-tag-pill emerald">Live on Google Play • Free</span>
+                <span className="project-tag-pill">Musician&apos;s Passion Project</span>
+                <span className="project-tag-pill purple">100% Offline • Zero Cloud</span>
+                <span className="witty-pill">🎸 Built by a Musician, for Musicians</span>
+              </div>
+              <h3 className="project-title">Studiofy</h3>
+              <p className="project-description">
+                As a musician myself, recording acoustic guitar and vocal covers on a phone always sounded boxy, quiet, and uneven — and no existing app solved it this <strong>easily, fast, and free</strong> without paywalls or uploading unreleased music to the cloud. So I built <strong>Studiofy</strong>: a 100% offline, 100% private C++17 mastering studio in your pocket.
+              </p>
+              <ul className="project-highlights-list">
+                <li><span className="highlight-bullet">▹</span> <strong>100% On-Device Privacy:</strong> Zero cloud uploads, zero accounts, zero tracking — your recordings never leave your phone.</li>
+                <li><span className="highlight-bullet">▹</span> <strong>Real-Time C++17 DSP:</strong> 4,096-pt FFT room de-boxing, optical vocal compression, `-14.0 LUFS` mastering, and instant millisecond A/B compare.</li>
+                <li><span className="highlight-bullet">▹</span> <strong>Free for Everyone on Google Play:</strong> Export lossless pass-through video with one tap, ready for Reels and Shorts.</li>
+              </ul>
+              <div className="project-tech-stack">
+                <span className="tech-tag">Kotlin</span>
+                <span className="tech-tag">Jetpack Compose</span>
+                <span className="tech-tag">C++17 NDK</span>
+                <span className="tech-tag">Media3</span>
+                <span className="tech-tag">BS.1770-4 LUFS</span>
+              </div>
+              <div className="project-cta-group">
+                <a href="https://play.google.com/store/apps/details?id=com.paritosh.studiofy" target="_blank" rel="noopener noreferrer" className="btn-primary">Get Free on Google Play</a>
+                <a href="https://github.com/Paritosh8-AI/Studiofy" target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                  <span>Repository</span>
+                </a>
+                <Link href="/projects#studiofy" className="btn-secondary">Case Study</Link>
+              </div>
+            </div>
+
+            <div className="project-media-side">
+              <div className="main-preview-frame">
+                <img src={activeThumb.studiofy} alt="Studiofy Preview" />
+                <div className="preview-overlay-zoom">
+                  <span>Full Technical View</span>
+                </div>
+              </div>
+              <div className="sub-previews-grid">
+                {studiofyThumbs.map((t) => (
+                  <div
+                    key={t.src}
+                    className={`sub-preview-item ${activeThumb.studiofy === t.src ? 'active' : ''}`}
+                    onClick={() => setActiveThumb({ ...activeThumb, studiofy: t.src })}
+                  >
+                    <img src={t.src} alt={t.label} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </article>
+
           {/* SYSTEM 1: AgenticEV */}
           <article className="project-card-full">
             <div className="project-info-side">
